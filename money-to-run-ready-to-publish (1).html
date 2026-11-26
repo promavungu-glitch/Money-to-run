@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101B36">
+  <meta name="description" content="Money to Run — prototype éducatif de missions et de points.">
+  <title>Money to Run</title>
+  <style>
+    :root {
+      --navy: #101b36;
+      --green: #20d9a0;
+      --bg: #f0f3f8;
+      --muted: #718096;
+      --line: #e4eaf1;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: system-ui, Arial, sans-serif;
+    }
+    button { font: inherit; }
+    .top {
+      background: var(--navy);
+      color: white;
+      padding: 16px max(18px, calc((100% - 1080px) / 2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { font-weight: 850; display: flex; align-items: center; gap: 10px; }
+    .logo {
+      background: var(--green);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 22px;
+    }
+    .brand small { color: #d3dbea; font-weight: 500; }
+    .wrap { max-width: 1080px; margin: auto; padding: 22px 16px; }
+    .hero {
+      background: linear-gradient(120deg, #101b36, #263d65);
+      color: white;
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); margin: 0 0 10px; }
+    .hero p { color: #d3dbea; line-height: 1.5; max-width: 600px; margin-bottom: 0; }
+    .mark { font-size: 80px; color: var(--green); font-weight: 900; }
+    .notice {
+      background: #fff5dc;
+      border: 1px solid #f0d89d;
+      color: #6d4d0a;
+      padding: 13px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .stat, .panel { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 17px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .stat strong { display: block; font-size: 26px; margin-top: 7px; }
+    .layout { display: grid; grid-template-columns: 1.4fr .9fr; gap: 16px; }
+    .panel h2 { font-size: 19px; margin: 0 0 14px; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab, .secondary {
+      border: 0; border-radius: 30px; padding: 9px 12px;
+      background: #edf1f7; color: var(--navy); cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: white; }
+    .tab:focus-visible, .secondary:focus-visible, .action:focus-visible {
+      outline: 3px solid #5c8dff; outline-offset: 2px;
+    }
+    .task {
+      border: 1px solid var(--line); border-radius: 13px; padding: 13px;
+      margin-top: 10px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px;
+    }
+    .task h3 { font-size: 15px; margin: 0 0 5px; }
+    .task p { font-size: 12px; color: var(--muted); margin: 0; }
+    .points { color: #07976c; font-weight: 800; white-space: nowrap; }
+    .action {
+      background: var(--green); color: #092c29; border: 0;
+      border-radius: 9px; padding: 8px 11px; margin-top: 9px;
+      font-weight: 750; cursor: pointer;
+    }
+    .action:disabled { background: #e7edf0; color: #61716e; cursor: default; }
+    .wallet { background: var(--navy); color: white; padding: 17px; border-radius: 14px; }
+    .wallet strong { font-size: 27px; display: block; margin: 8px 0; }
+    .wallet p { font-size: 12px; color: #cad5e7; line-height: 1.5; }
+    .ref {
+      background: #f2f5f9; border-radius: 10px; padding: 12px;
+      font-size: 13px; word-break: break-all;
+    }
+    .secondary { width: 100%; margin-top: 9px; }
+    .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 22px 0; }
+    .empty { color: var(--muted); font-size: 14px; padding: 16px 4px; }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .mark { font-size: 50px; }
+      .hero { padding: 20px; }
+      .top { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <div>MONEY TO RUN<br><small id="tagline">Chaque mission compte.</small></div>
+    </div>
+    <button class="tab" id="lang" type="button" aria-label="Change language">FR / EN</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1 id="ht">Transforme ton temps en opportunités.</h1>
+        <p id="hp">Découvre des missions simples, complète-les et suis tes points depuis un seul espace.</p>
+      </div>
+      <div class="mark" aria-hidden="true">M</div>
+    </section>
+
+    <div class="notice" id="notice">
+      <b>Version de démonstration :</b> les missions, points et soldes sont fictifs.
+      Aucun paiement ni retrait réel n'est effectué. Ne saisis aucune donnée bancaire,
+      aucun mot de passe ni code Mobile Money. Les services financiers nécessiteraient
+      des partenaires vérifiés, des protections adaptées et le respect des lois applicables.
+    </div>
+
+    <section class="stats" aria-label="Statistiques de démonstration">
+      <div class="stat"><span id="pointsLabel">Mes points</span><strong id="pts">120</strong><span id="pointsNote">Points de démonstration</span></div>
+      <div class="stat"><span id="doneLabel">Missions terminées</span><strong id="done">2</strong><span id="doneNote">Compte de test</span></div>
+      <div class="stat"><span id="valueLabel">Valeur indicative</span><strong id="usd">$0.12</strong><span id="valueNote">1 000 points = 1 $ (théorique)</span></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 id="th">Missions disponibles</h2>
+        <div class="tabs" aria-label="Filtres des missions">
+          <button class="tab active" data-f="all" type="button" id="allTab">Toutes</button>
+          <button class="tab" data-f="ads" type="button" id="adsTab">Publicités</button>
+          <button class="tab" data-f="survey" type="button" id="surveyTab">Sondages</button>
+          <button class="tab" data-f="video" type="button" id="videoTab">Vidéos</button>
+          <button class="tab" data-f="app" type="button" id="appTab">Tests d'apps</button>
+        </div>
+        <div id="tasks" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel">
+        <h2 id="walletTitle">Mon portefeuille</h2>
+        <div class="wallet">
+          <span id="balanceLabel">Solde de démonstration</span>
+          <strong id="balance">120 pts</strong>
+          <p id="walletNote">Solde fictif, non convertible et non retirable dans cette version.</p>
+        </div>
+
+        <h2 style="margin-top:20px" id="refTitle">Parrainage</h2>
+        <p style="font-size:13px;color:var(--muted)" id="refNote">Partage ton code de démonstration.</p>
+        <div class="ref" id="ref">MTR-DEMO-2026</div>
+        <button class="secondary" id="copy" type="button">Copier le code</button>
+        <p id="copyStatus" role="status" style="font-size:12px;color:var(--muted)"></p>
+
+        <h2 style="margin-top:22px" id="withdrawTitle">Retraits</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5" id="withdrawNote">
+          Airtel Money, Orange Money et M-Pesa sont envisagés pour une future version.
+          Les retraits réels ne sont pas activés.
+        </p>
+      </aside>
+    </div>
+
+    <div class="foot" id="footer">
+      © 2026 Money to Run · Prototype éducatif · Conditions et confidentialité à compléter avant tout lancement public.
+    </div>
+  </main>
+
+  <script>
+    const missions = [
+      { type: 'ads', titleFr: 'Découvrir une publicité partenaire', titleEn: 'View a partner advertisement', detailFr: '30 secondes · exemple', detailEn: '30 seconds · sample', points: 10 },
+      { type: 'survey', titleFr: 'Répondre à un mini-sondage', titleEn: 'Answer a short survey', detailFr: '2 minutes · exemple', detailEn: '2 minutes · sample', points: 30 },
+      { type: 'video', titleFr: 'Regarder une courte vidéo', titleEn: 'Watch a short video', detailFr: '1 minute · exemple', detailEn: '1 minute · sample', points: 15 },
+      { type: 'app', titleFr: 'Tester une application de démonstration', titleEn: 'Test a demo application', detailFr: '3 minutes · exemple', detailEn: '3 minutes · sample', points: 50 },
+      { type: 'ads', titleFr: 'Consulter une deuxième annonce', titleEn: 'View a second advertisement', detailFr: '30 secondes · exemple', detailEn: '30 seconds · sample', points: 10 }
+    ];
+
+    let points = 120;
+    let completed = 2;
+    let filter = 'all';
+    let english = false;
+    const completedMissions = new Set();
+
+    const el = id => document.getElementById(id);
+
+    function render() {
+      el('pts').textContent = points;
+      el('balance').textContent = points + ' pts';
+      el('done').textContent = completed;
+      el('usd').textContent = '$' + (points / 1000).toFixed(2);
+      const list = el('tasks');
+      list.innerHTML = '';
+
+      const visible = missions.map((mission, index) => ({ ...mission, index }))
+        .filter(mission => filter === 'all' || filter === mission.type);
+
+      if (!visible.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = english ? 'No mission in this category.' : 'Aucune mission dans cette catégorie.';
+        list.appendChild(empty);
+        return;
+      }
+
+      visible.forEach(mission => {
+        const isDone = completedMissions.has(mission.index);
+        const card = document.createElement('div');
+        card.className = 'task';
+
+        const content = document.createElement('div');
+        const title = document.createElement('h3');
+        title.textContent = english ? mission.titleEn : mission.titleFr;
+        const detail = document.createElement('p');
+        detail.textContent = english ? mission.detailEn : mission.detailFr;
+        const button = document.createElement('button');
+        button.className = 'action';
+        button.type = 'button';
+        button.disabled = isDone;
+        button.textContent = isDone
+          ? (english ? 'Completed' : 'Terminée')
+          : (english ? 'Simulate task' : 'Simuler la mission');
+
+        button.addEventListener('click', () => {
+          if (completedMissions.has(mission.index)) return;
+          completedMissions.add(mission.index);
+          points += mission.points;
+          completed += 1;
+          render();
+          alert(english
+            ? 'Demo task completed: fictional points added.'
+            : 'Mission de démonstration terminée : points fictifs ajoutés.');
+        });
+
+        content.append(title, detail, button);
+        const reward = document.createElement('span');
+        reward.className = 'points';
+        reward.textContent = '+' + mission.points + ' pts';
+        card.append(content, reward);
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('[data-f]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-f]').forEach(tab => tab.classList.remove('active'));
+        button.classList.add('active');
+        filter = button.dataset.f;
+        render();
+      });
+    });
+
+    el('copy').addEventListener('click', async () => {
+      const status = el('copyStatus');
+      try {
+        await navigator.clipboard.writeText(el('ref').textContent);
+        status.textContent = english ? 'Demo code copied.' : 'Code de démonstration copié.';
+      } catch (error) {
+        status.textContent = english
+          ? 'Copy is unavailable in this browser. Select the code manually.'
+          : 'Copie indisponible dans ce navigateur. Sélectionne le code manuellement.';
+      }
+    });
+
+    el('lang').addEventListener('click', () => {
+      english = !english;
+      document.documentElement.lang = english ? 'en' : 'fr';
+      const labels = english ? {
+        tagline: 'Every task counts.',
+        ht: 'Turn your time into opportunities.',
+        hp: 'Discover simple demo tasks, complete them and track your points in one place.',
+        notice: '<b>Demo version:</b> tasks, points and balances are fictional. No real payment or withdrawal is made. Do not enter bank details, passwords or Mobile Money codes. Financial services would require verified partners, appropriate safeguards and compliance with applicable laws.',
+        pointsLabel: 'My points', pointsNote: 'Demo points',
+        doneLabel: 'Tasks completed', doneNote: 'Test account',
+        valueLabel: 'Indicative value', valueNote: '1,000 points = $1 (theoretical)',
+        th: 'Available tasks', allTab: 'All', adsTab: 'Ads', surveyTab: 'Surveys',
+        videoTab: 'Videos', appTab: 'App tests', walletTitle: 'My wallet',
+        balanceLabel: 'Demo balance',
+        walletNote: 'Fictional balance, not convertible or withdrawable in this version.',
+        refTitle: 'Referral', refNote: 'Share your demo code.', copy: 'Copy code',
+        withdrawTitle: 'Withdrawals',
+        withdrawNote: 'Airtel Money, Orange Money and M-Pesa are being considered for a future version. Real withdrawals are not enabled.',
+        footer: '© 2026 Money to Run · Educational prototype · Terms and privacy information must be completed before public launch.'
+      } : {
+        tagline: 'Chaque mission compte.',
+        ht: 'Transforme ton temps en opportunités.',
+        hp: 'Découvre des missions simples, complète-les et suis tes points depuis un seul espace.',
+        notice: '<b>Version de démonstration :</b> les missions, points et soldes sont fictifs. Aucun paiement ni retrait réel n\\'est effectué. Ne saisis aucune donnée bancaire, aucun mot de passe ni code Mobile Money. Les services financiers nécessiteraient des partenaires vérifiés, des protections adaptées et le respect des lois applicables.',
+        pointsLabel: 'Mes points', pointsNote: 'Points de démonstration',
+        doneLabel: 'Missions terminées', doneNote: 'Compte de test',
+        valueLabel: 'Valeur indicative', valueNote: '1 000 points = 1 $ (théorique)',
+        th: 'Missions disponibles', allTab: 'Toutes', adsTab: 'Publicités', surveyTab: 'Sondages',
+        videoTab: 'Vidéos', appTab: 'Tests d\\'apps', walletTitle: 'Mon portefeuille',
+        balanceLabel: 'Solde de démonstration',
+        walletNote: 'Solde fictif, non convertible et non retirable dans cette version.',
+        refTitle: 'Parrainage', refNote: 'Partage ton code de démonstration.', copy: 'Copier le code',
+        withdrawTitle: 'Retraits',
+        withdrawNote: 'Airtel Money, Orange Money et M-Pesa sont envisagés pour une future version. Les retraits réels ne sont pas activés.',
+        footer: '© 2026 Money to Run · Prototype éducatif · Conditions et confidentialité à compléter avant tout lancement public.'
+      };
+
+      Object.entries(labels).forEach(([id, value]) => {
+        if (id === 'notice') el(id).innerHTML = value;
+        else el(id).textContent = value;
+      });
+      el('copyStatus').textContent = '';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
