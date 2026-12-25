@@ -194,11 +194,21 @@
     ];
 
     let points = 120;
-    let completed = 2;
-    let filter = 'all';
-    let english = false;
-    const completedMissions = new Set();
+let completed = 2;
+let filter = 'all';
+let english = false;
+const completedMissions = new Set();
 
+try {
+  const saved = JSON.parse(localStorage.getItem('mtr-demo'));
+  if (saved) {
+    points = saved.points;
+    completed = saved.completed;
+    saved.missions.forEach(i => completedMissions.add(i));
+  }
+} catch (error) {
+  console.warn('Sauvegarde indisponible', error);
+}
     const el = id => document.getElementById(id);
 
     function render() {
@@ -243,7 +253,17 @@
           completedMissions.add(mission.index);
           points += mission.points;
           completed += 1;
-          render();
+        completed += 1;
+
+try {
+  localStorage.setItem('mtr-demo', JSON.stringify({
+    points: points,
+    completed: completed,
+    missions: [...completedMissions]
+  }));
+} catch (error) {
+  console.warn('Sauvegarde indisponible', error);
+}  render();
           alert(english
             ? 'Demo task completed: fictional points added.'
             : 'Mission de démonstration terminée : points fictifs ajoutés.');
