@@ -57,8 +57,25 @@
       <div><h1 id="ht">Transforme ton temps en opportunités.</h1><p id="hp">Découvre des missions simples, complète-les et suis tes points depuis un seul espace.</p></div>
       <div class="mark" aria-hidden="true">M</div>
     </section>
-    <div class="notice" id="notice"><b>Version de démonstration :</b> les missions, points et soldes sont fictifs. Aucun paiement ni retrait réel n'est effectué. Ne saisis aucune donnée bancaire, aucun mot de passe ni code Mobile Money. Les services financiers nécessiteraient des partenaires vérifiés, des protections adaptées et le respect des lois applicables.</div>
-    <section class="stats" aria-label="Statistiques de démonstration">
+    <div class="notice" id="notice"><b>Version de démonstration :</b> les missions, points et soldes sont fictifs. Aucun paiement ni retrait réel n'est effectué. Ne saisis aucune donnée bancaire, aucun mot de passe ni code Mobile Money. Les services financiers nécessiteraient des partenaires vérifiés, des protections adaptées et le respect des lois applicables.<<section class="panel" id="authPanel" style="margin:16px 0">
+  <h2>Compte Money to Run</h2>
+  <p>Connexion de démonstration</p>
+
+  <label for="authEmail">Adresse e-mail</label>
+  <input id="authEmail" type="email" placeholder="E-mail"
+    autocomplete="email" required>
+
+  <label for="authPassword">Mot de passe</label>
+  <input id="authPassword" type="password"
+    placeholder="Mot de passe" autocomplete="current-password" required>
+
+  <button class="action" id="signUp" type="button">Créer un compte</button>
+  <button class="action" id="signIn" type="button">Se connecter</button>
+  <button class="secondary" id="signOut" type="button" hidden>Se déconnecter</button>
+
+  <p id="authMessage" role="status"></p>
+</section></div>
+    <section class="stats"> aria-label="Statistiques de démonstration">
       <div class="stat"><span id="pointsLabel">Mes points</span><strong id="pts">120</strong><span id="pointsNote">Points de démonstration</span></div>
       <div class="stat"><span id="doneLabel">Missions terminées</span><strong id="done">2</strong><span id="doneNote">Compte de test</span></div>
       <div class="stat"><span id="valueLabel">Valeur indicative</span><strong id="usd">$0.12</strong><span id="valueNote">1 000 points = 1 $ (théorique)</span></div>
