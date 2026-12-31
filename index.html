@@ -252,5 +252,44 @@
 
     render();
   </script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://TON_PROJECT_ID.supabase.co';
+const SUPABASE_KEY = 'TA_CLE_PUBLIABLE';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const email = document.getElementById('authEmail');
+const password = document.getElementById('authPassword');
+const message = document.getElementById('authMessage');
+const signOut = document.getElementById('signOut');
+
+document.getElementById('signUp').onclick = async () => {
+  const { error } = await supabase.auth.signUp({
+    email: email.value.trim(),
+    password: password.value
+  });
+  message.textContent = error ? error.message : 'Vérifie ton e-mail.';
+};
+
+document.getElementById('signIn').onclick = async () => {
+  const { error } = await supabase.auth.signInWithPassword({
+    email: email.value.trim(),
+    password: password.value
+  });
+  message.textContent = error ? error.message : 'Connexion réussie !';
+  if (!error) signOut.hidden = false;
+};
+
+signOut.onclick = async () => {
+  const { error } = await supabase.auth.signOut();
+  message.textContent = error ? error.message : 'Déconnexion réussie.';
+  signOut.hidden = true;
+};
+
+const { data } = await supabase.auth.getSession();
+signOut.hidden = !data.session;
+</script>
 </body>
 </html>
